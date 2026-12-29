@@ -16,6 +16,10 @@ Then submit one test request and check that it arrives.
 
 All prices, items, extra fees and cities are in `js/config.js`. Each item's `cuFt` is a rough guess at truck space. Adjust it after real jobs.
 
+## Colors
+
+Every color is named at the top of `css/site.css`. Violet carries the page, sand warms it, and orange is only for buttons and the junk in the truck. The system follows the home-services guidance in github.com/nextlevelbuilder/ui-ux-pro-max-skill: one main color family, one accent kept for actions.
+
 ## Adding your own job photos
 
 Put the pictures in `photos/`, then list each one under `jobPhotos` in `js/config.js`. A "Recent jobs" section appears by itself. The pictures there now are stock photos; see `photos/CREDITS.md`.

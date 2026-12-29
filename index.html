@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Black Hole Haulers</title>
-<meta name="claude:search" content="Website for a junk removal company with an instant estimate form. Visitors add photos of their junk, pick a size in cubic feet or add items, see a live price and a truck filling up, then leave contact details. Colorful look in violet, yellow, teal and orange with photos, an animated black hole pulling in furniture, and a garage that empties as you scroll. Also a junk hauling quote calculator and booking request form.">
+<meta name="claude:search" content="Website for a junk removal company with an instant estimate form. Visitors add photos of their junk, pick a size in cubic feet or add items, see a live price and a truck filling up, then leave contact details. Violet look with warm sand sections, orange buttons and photos, an animated black hole pulling in furniture, and a garage that empties as you scroll. Also a junk hauling quote calculator and booking request form.">
 <meta name="description" content="Junk removal across Ventura County. Send a photo or pick a size and get your price. From $99.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23160b26' stroke='%23ff7a1a' stroke-width='5'/%3E%3C/svg%3E">
@@ -13,12 +13,13 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#ff7a1a" stroke-width="2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#ff7a1a" stroke-width="1.5" opacity=".6"/><circle cx="20" cy="20" r="6" fill="#eceaf2"/><circle cx="20" cy="20" r="5" fill="#160b26"/></svg>Black Hole Haulers</a>
-  <nav aria-label="Main"><a href="#faq">Questions</a><a class="btn" href="#estimate">Get my price</a></nav>
+  <nav aria-label="Main"><a href="#faq">Questions</a><a data-call hidden></a><a class="btn" href="#estimate">Get my price</a></nav>
 </div></header>
 
 <main id="top">
 <section class="hero">
   <canvas id="hole" role="img" aria-label="Furniture, boxes and appliances spiralling into a black hole"></canvas>
+  <p id="hint" aria-hidden="true">Grab something and throw it in</p>
   <div class="wrap"><div class="pitch">
     <h1>Your junk, gone without a trace.</h1>
     <p>Snap a photo and get a price for junk removal anywhere in Ventura County, from $99. Loading, hauling, dump fees and sweep-up are included.</p>
@@ -94,26 +95,26 @@
     <li><h3>Point, we haul</h3><p>We confirm the price, load everything, sweep up, and donate or recycle what we can.</p></li>
   </ol></div>
   <svg id="garage" viewBox="0 0 660 400" role="img" aria-label="Junk moving from a garage into a truck">
-    <path d="M0 340H660V400H0Z" fill="#0a7f74"/><path d="M8 150 200 52 392 150V340H8Z" fill="#432a66"/><path d="M-6 158 200 40 406 158 396 172 200 66 4 172Z" fill="#6d4a9c"/>
-    <path d="M40 168H360V340H40Z" fill="#ffd9ad"/><path d="M40 168H360V184H40Z" fill="#8e67bf"/><path d="M40 184H360V340H40Z" fill="none" stroke="#2a1a42" stroke-width="6"/>
-    <g id="rig"><path d="M430 160H574V318H430Z" fill="#f4eefb"/><path d="M438 168H566V310H438Z" fill="#160b26"/><rect id="cargo" x="438" y="310" width="128" height="0" fill="#ff7a1a"/><path d="M580 318V214H620L650 256V318Z" fill="#ff7a1a"/><path d="M592 226H614L634 256H592Z" fill="#160b26"/><g fill="#160b26" stroke="#f4eefb" stroke-width="7"><circle cx="470" cy="324" r="20"/><circle cx="614" cy="324" r="20"/></g></g>
-    <g class="thing"><path d="M304 270H346V336H304Z" fill="#5b7fd1"/><path d="M304 292H346M336 278V286M336 298V308" stroke="#160b26" stroke-width="3"/></g>
-    <g class="thing"><circle cx="276" cy="312" r="24" fill="#2a1a42"/><circle cx="276" cy="312" r="10" fill="#ffd9ad"/></g>
-    <g class="thing"><path d="M156 244H198V282H156Z" fill="#d99a5b"/><path d="M156 256H198M177 244V256" stroke="#7a4719" stroke-width="3"/></g>
-    <g class="thing"><path d="M140 284Q140 276 148 276H234Q242 276 242 284V300H140Z" fill="#c8443a"/><path d="M130 296Q140 290 146 300V312H236V300Q242 290 252 296V336H130Z" fill="#e25b4e"/></g>
-    <g class="thing"><path d="M58 236H104V284H58Z" fill="#e8b27a"/><path d="M58 250H104M81 236V250" stroke="#7a4719" stroke-width="3"/></g>
-    <g class="thing"><path d="M52 286H118V336H52Z" fill="#8a5a34"/><path d="M52 311H118M80 298H90M80 323H90" stroke="#f2d3ae" stroke-width="3"/></g>
+    <path d="M0 340H660V400H0Z" fill="#e9bd85"/><path d="M8 150 200 52 392 150V340H8Z" fill="#5a2be0"/><path d="M-6 158 200 40 406 158 396 172 200 66 4 172Z" fill="#3b1a99"/>
+    <path d="M40 168H360V340H40Z" fill="#fff4e2"/><path d="M40 168H360V184H40Z" fill="#8a62f0"/><path d="M40 184H360V340H40Z" fill="none" stroke="#3b1a99" stroke-width="6"/>
+    <g id="rig"><path d="M430 160H574V318H430Z" fill="#3b1a99"/><path d="M438 168H566V310H438Z" fill="#fff4e2"/><rect id="cargo" x="438" y="310" width="128" height="0" fill="#ff7a1a"/><path d="M580 318V214H620L650 256V318Z" fill="#5a2be0"/><path d="M592 226H614L634 256H592Z" fill="#160b26"/><g fill="#160b26" stroke="#8a62f0" stroke-width="7"><circle cx="470" cy="324" r="20"/><circle cx="614" cy="324" r="20"/></g></g>
+    <g class="thing"><path d="M304 270H346V336H304Z" fill="#b79bff"/><path d="M304 292H346M336 278V286M336 298V308" stroke="#160b26" stroke-width="3"/></g>
+    <g class="thing"><circle cx="276" cy="312" r="24" fill="#160b26"/><circle cx="276" cy="312" r="10" fill="#fff4e2"/></g>
+    <g class="thing"><path d="M156 244H198V282H156Z" fill="#ffc46b"/><path d="M156 256H198M177 244V256" stroke="#a8631a" stroke-width="3"/></g>
+    <g class="thing"><path d="M140 284Q140 276 148 276H234Q242 276 242 284V300H140Z" fill="#d95f0a"/><path d="M130 296Q140 290 146 300V312H236V300Q242 290 252 296V336H130Z" fill="#ff7a1a"/></g>
+    <g class="thing"><path d="M58 236H104V284H58Z" fill="#ffc46b"/><path d="M58 250H104M81 236V250" stroke="#a8631a" stroke-width="3"/></g>
+    <g class="thing"><path d="M52 286H118V336H52Z" fill="#8a62f0"/><path d="M52 311H118M80 298H90M80 323H90" stroke="#fff4e2" stroke-width="3"/></g>
   </svg>
 </div></section>
 
 <section class="band" id="take"><div class="wrap">
   <h2>Big, bulky or just in the way, we haul it</h2>
   <div class="tiles">
-<figure class="pink"><img src="photos/couch.webp" alt="A pale blue couch with patterned cushions" width="640" height="480" loading="lazy"><figcaption><h3>Couches and furniture</h3><p>Sofas, beds, mattresses, dressers</p></figcaption></figure>
-<figure class="sun"><img src="photos/speakers.webp" alt="A pair of old wooden speakers" width="640" height="480" loading="lazy"><figcaption><h3>TVs and electronics</h3><p>Speakers, screens, computers</p></figcaption></figure>
-<figure class="teal"><img src="photos/yard.webp" alt="A hedge trimmer and shears on grass" width="640" height="480" loading="lazy"><figcaption><h3>Yard cleanups</h3><p>Branches, sheds, patio sets, hot tubs</p></figcaption></figure>
-<figure class="sky"><img src="photos/table.webp" alt="A wooden table with white chairs" width="640" height="480" loading="lazy"><figcaption><h3>Tables and office gear</h3><p>Desks, chairs, shelving</p></figcaption></figure>
-<figure class="flare"><img src="photos/bike.webp" alt="A bike beside a green field" width="640" height="480" loading="lazy"><figcaption><h3>Bikes and exercise gear</h3><p>Treadmills, weights, camping gear</p></figcaption></figure>
+<figure><img src="photos/couch.webp" alt="A pale blue couch with patterned cushions" width="640" height="480" loading="lazy"><figcaption><h3>Couches and furniture</h3><p>Sofas, beds, mattresses, dressers</p></figcaption></figure>
+<figure><img src="photos/speakers.webp" alt="A pair of old wooden speakers" width="640" height="480" loading="lazy"><figcaption><h3>TVs and electronics</h3><p>Speakers, screens, computers</p></figcaption></figure>
+<figure><img src="photos/yard.webp" alt="A hedge trimmer and shears on grass" width="640" height="480" loading="lazy"><figcaption><h3>Yard cleanups</h3><p>Branches, sheds, patio sets, hot tubs</p></figcaption></figure>
+<figure><img src="photos/table.webp" alt="A wooden table with white chairs" width="640" height="480" loading="lazy"><figcaption><h3>Tables and office gear</h3><p>Desks, chairs, shelving</p></figcaption></figure>
+<figure><img src="photos/bike.webp" alt="A bike beside a green field" width="640" height="480" loading="lazy"><figcaption><h3>Bikes and exercise gear</h3><p>Treadmills, weights, camping gear</p></figcaption></figure>
 <figure class="no"><figcaption><h3>What we can't take</h3><p>Paint, chemicals, fuel, asbestos, medical waste or anything hazardous. Your city's household hazardous waste drop-off can help with these.</p></figcaption></figure>
   </div>
   <p class="also">We also take fridges and washers, and clear out garages, estates and move-outs.</p>
@@ -123,7 +124,7 @@
 
 <section class="band" id="areas"><div class="wrap"><h2>All of Ventura County</h2><p class="towns" id="towns"></p></div></section>
 
-<section class="band alt" id="faq"><div class="wrap"><h2>Good to know</h2><div class="faq">
+<section class="band" id="faq"><div class="wrap"><h2>Good to know</h2><div class="faq">
   <details open><summary>Is the online price final?</summary><p>It's an estimate based on how much of the truck your junk fills. We confirm the exact price when we see it, before we lift anything. You can say no.</p></details>
   <details><summary>What's included?</summary><p>Loading, hauling, dump fees and sweep-up. Mattresses, box springs, refrigerant appliances and tires have a disposal charge, which the estimator adds for you.</p></details>
   <details><summary>My item isn't on the list. What do I do?</summary><p>Send a photo. You can also pick the size that looks closest and describe it under pickup details.</p></details>
