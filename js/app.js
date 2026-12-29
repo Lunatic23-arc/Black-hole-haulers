@@ -95,11 +95,14 @@ function details() {
 
 function finish(sent, text, lostPhotos) {
   $("done").hidden = false;
-  $("doneTitle").textContent = sent ? "Request sent" : "Your request is ready, but not sent yet";
+  const attach = photos.length ? " Attach your photos before you send it." : "";
+  $("doneTitle").textContent = sent ? "Request sent" : digits || cfg.email ? "Last step: send it to us" : "Your request is ready, but not sent yet";
   $("doneText").textContent = sent ? (lostPhotos ? "Your photos didn't come through, so have them ready when we contact you. " : "") + "We'll contact you with your price and a pickup time. Here's a copy."
-    : digits ? `Online sending isn't on yet. Text this to ${cfg.phone} with a photo or two.` : "Online sending isn't turned on for this site yet. Copy your request to keep it.";
+    : digits ? `Your request is written out for you. Tap to text it to ${cfg.phone}.${attach}` : cfg.email ? `Your request is written out for you. Email it to ${cfg.email}.${attach}` : "Copy your request to keep it.";
+  $("mail").hidden = sent || !cfg.email;
+  if (cfg.email) $("mail").href = `mailto:${cfg.email}?subject=` + encodeURIComponent("Junk pickup request") + "&body=" + encodeURIComponent(text);
   $("summary").textContent = text;
-  if (digits) { $("sms").href = `sms:+1${digits.slice(-10)}?&body=` + encodeURIComponent(text); $("sms").hidden = false; }
+  if (digits) { $("sms").href = `sms:+1${digits.slice(-10)}?&body=` + encodeURIComponent(text); $("sms").hidden = sent; }
   render(); $("form").scrollIntoView({ block: "start" }); $("doneTitle").focus({ preventScroll: true }); if (sent) window.fx?.sent();
 }
 

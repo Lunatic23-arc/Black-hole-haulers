@@ -7,7 +7,7 @@ Junk removal site with an instant estimate and pickup request form. Plain HTML, 
 Open `js/config.js` and set:
 
 1. `phone` and `email`. The call and text buttons appear once the phone is set.
-2. `formEndpoint`. Create a form at formspree.io and paste its URL. Until then the form does not send requests; it shows customers a copy.
+2. `formEndpoint`. Create a form at formspree.io and paste its URL. Until then, customers finish by texting or emailing you the request the form wrote for them.
    Photo uploads need a paid Formspree plan. On a free plan the request still arrives, without the photos, and says so.
 
 Then submit one test request and check that it arrives.

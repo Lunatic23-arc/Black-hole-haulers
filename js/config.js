@@ -1,10 +1,10 @@
 // Edit this file to change contact details and prices. Nothing else needs to change.
 window.BHH = {
   // Leave phone or email empty ("") and the site hides them.
-  phone: "",            // e.g. "(805) 555-0100"
-  email: "",            // e.g. "hello@yourdomain.com"
+  phone: "(805) 790-5819",            // e.g. "(805) 555-0100"
+  email: "nicolasluna12341@gmail.com",            // e.g. "hello@yourdomain.com"
   // Formspree endpoint, e.g. "https://formspree.io/f/abcdwxyz".
-  // While empty, the form gives customers a copyable request and does not send.
+  // While empty, the form has customers text or email you their finished request.
   formEndpoint: "",
 
   maxPhotos: 5,
