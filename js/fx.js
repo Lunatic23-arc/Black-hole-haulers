@@ -15,7 +15,7 @@ const JUNK = [ // [filled shape, lines drawn on top], each about 80 units wide
   [P("M-14-36H14L26-2H-26ZM-4-2H4V30H18V37H-18V30H-4Z"), P("M-26-2H26")],
   [P("M-42-18H42Q46-18 46-12V14Q46 20 42 20H-42Q-46 20-46 14V-12Q-46-18-42-18Z"), P("M-46 0H46M-20-18V20M10-18V20")]
 ];
-let W, H, R, X, Y, dots = [], stars = [], pull = 0, seen = true, last = 0, raf = 0, held = null, flash = 0;
+let W, H, R, X, Y, dots = [], pull = 0, seen = true, last = 0, raf = 0, held = null, flash = 0;
 const items = JUNK.map((shape, i) => ({ shape, col: ["#ff7a1a", "#ffc46b", "#f4eefb", "#b79bff", "#ffe2ba", "#8a62f0"][i], t: i / JUNK.length, a: i * 2.4, spin: i }));
 function size() {
   const b = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), narrow = b.width < 800;
@@ -24,7 +24,6 @@ function size() {
   X = narrow ? W * .54 : W * .755; Y = narrow ? H - R * 2.6 : H * .5;
   $("hint").style.left = X + "px"; $("hint").style.top = Y + R * (narrow ? 2.05 : 2.45) + "px";
   dots = Array.from({ length: narrow ? 650 : 1700 }, () => { const u = Math.random() ** 1.5; return { r: 1.3 + u * 1.55, a: Math.random() * 6.283, w: .6 + Math.random() * 1.7 }; });
-  stars = Array.from({ length: Math.round(W * H / 7500) }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.1 + .3, .25 + Math.random() * .6, ["#fff", "#fff", "#fff", "#ffc46b", "#b79bff"][Math.random() * 5 | 0]]);
 }
 const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
 const at = (r, a, flat) => { const x = Math.cos(a) * r * R, y = Math.sin(a) * r * R * flat; return [X + x * cosT - y * sinT, Y + x * sinT + y * cosT]; };
@@ -55,10 +54,8 @@ function paint(o, x, y, s, stretch) {
 }
 function draw() {
   c.clearRect(0, 0, W, H);
-  for (const [x, y, r, a, col] of stars) { c.fillStyle = col; c.globalAlpha = a; c.fillRect(x, y, r * 1.6, r * 1.6); }
-  c.globalAlpha = 1;
   const g = c.createRadialGradient(X, Y, R * .9, X, Y, R * 3.2);
-  g.addColorStop(0, "rgba(255,122,26,.42)"); g.addColorStop(.35, "rgba(110,50,220,.3)"); g.addColorStop(1, "rgba(110,50,220,0)");
+  g.addColorStop(0, "rgba(12,4,24,.8)"); g.addColorStop(.5, "rgba(12,4,24,.42)"); g.addColorStop(1, "rgba(12,4,24,0)");
   c.fillStyle = g; c.fillRect(X - R * 3.2, Y - R * 3.2, R * 6.4, R * 6.4);
   disc(false); junk(false);
   c.fillStyle = "#000"; c.beginPath(); c.arc(X, Y, R, 0, 7); c.fill();

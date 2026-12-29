@@ -126,3 +126,10 @@ details::details-content{opacity:0;transition:opacity .2s ease}details[open]::de
 /* grabbing the junk */
 .hero .wrap{pointer-events:none}.pitch{pointer-events:auto}.hero canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hero #hint{position:absolute;margin:0;transform:translateX(-50%);white-space:nowrap;font-size:16px;color:var(--dim);pointer-events:none;transition:opacity .4s ease}.hero #hint.gone{opacity:0}
+/* real space photo behind the black hole; the dark wash keeps the words readable */
+.space img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.space::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,11,38,.9) 0,rgba(22,11,38,.78) 38%,rgba(22,11,38,.12) 72%),linear-gradient(rgba(22,11,38,.6),rgba(22,11,38,0) 22%)}
+.hero p,.hero #hint{color:var(--star)}.hero #hint{text-shadow:0 1px 6px var(--void),0 0 14px var(--void)}
+@media(max-width:799px){.space::after{background:linear-gradient(rgba(22,11,38,.86) 0,rgba(22,11,38,.8) 46%,rgba(22,11,38,.05) 72%)}}
+footer a{color:inherit}
+.space{position:absolute;inset:0}header nav a:not(.btn){color:var(--star)}
